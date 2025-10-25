@@ -46,14 +46,14 @@ class WelcomePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Spacer(),
-              Icon(Icons.directions_car, size: 100, color: Color(0xFF0E1630)),
+              Image.asset('assets/orang.jpg', height: 250),
               const SizedBox(height: 30),
               const Text(
                 "Selamat Datang!",
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0E1630),
+                  color: Color(0xFF2C2C4B),
                 ),
               ),
               const SizedBox(height: 10),
@@ -64,23 +64,29 @@ class WelcomePage extends StatelessWidget {
               const Spacer(),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0E1630),
+                  backgroundColor: const Color(0xFF2C2C4B),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
                 ),
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const SignUpPage1()),
+                    MaterialPageRoute(builder: (_) => const SignUpScreen()),
                   );
                 },
-                child: const Text("Daftar"),
+                child: const Text(
+                  "Daftar",
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
               const SizedBox(height: 10),
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 50),
-                  side: const BorderSide(color: Color(0xFF0E1630)),
+                  side: const BorderSide(color: Color(0xFF2C2C4B)),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                 ),
                 onPressed: () {
@@ -91,7 +97,7 @@ class WelcomePage extends StatelessWidget {
                 },
                 child: const Text(
                   "Masuk",
-                  style: TextStyle(color: Color(0xFF0E1630)),
+                  style: TextStyle(color: Color(0xFF2C2C4B)),
                 ),
               ),
             ],
