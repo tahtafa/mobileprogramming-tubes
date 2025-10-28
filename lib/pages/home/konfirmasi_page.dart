@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_tubes/pages/home/home_page.dart';
 
 class KonfirmasiPage extends StatelessWidget {
   final String nama, plat, merk, tipe, waktu;
@@ -58,9 +59,10 @@ class KonfirmasiPage extends StatelessWidget {
                     ),
                     actions: [
                       TextButton(
-                        onPressed: () {
-                          Navigator.popUntil(context, (route) => route.isFirst);
-                        },
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => HomePage()),
+                        ),
                         child: const Text("Kembali ke Beranda"),
                       ),
                     ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_tubes/pages/home/home_page.dart';
 import 'servis_detail_page.dart';
 import 'pemesanan_page.dart';
 
@@ -10,110 +11,145 @@ class KategoriPage extends StatefulWidget {
 }
 
 class _KategoriPageState extends State<KategoriPage> {
-  int selectedTab = 0; // 0 = Paket Servis, 1 = Layanan Bengkel
+  int selectedTab = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Borotara Motors'),
+        title: const Text(
+          'Borotara Motors',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: Colors.black,
-        actions: const [
-          Icon(Icons.search, color: Colors.black),
-          SizedBox(width: 8),
-          Icon(Icons.notifications_none, color: Colors.black),
-          SizedBox(width: 16),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => HomePage()),
+            ),
+          ),
+        actions: [
+          
+          IconButton(icon: const Icon(Icons.search), onPressed: () {}),
+          IconButton(
+            icon: const Icon(Icons.notifications_none),
+            onPressed: () {},
+          ),
         ],
       ),
       body: Column(
         children: [
-          // Tabs
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _tabButton('Paket Servis', 0),
-              _tabButton('Layanan Bengkel', 1),
-            ],
+          Container(
+            decoration: const BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: Colors.grey, width: 0.5),
+              ),
+            ),
+            child: Row(
+              children: [
+                _buildTab("Paket Servis", 0),
+                _buildTab("Layanan Bengkel", 1),
+              ],
+            ),
           ),
-          const Divider(),
           Expanded(
             child: selectedTab == 0
-                ? _paketServisList()
-                : _layananBengkelList(),
+                ? _buildPaketServis()
+                : _buildLayananBengkel(),
           ),
         ],
       ),
     );
   }
 
-  Widget _tabButton(String title, int index) {
-    final isActive = selectedTab == index;
-    return GestureDetector(
-      onTap: () => setState(() => selectedTab = index),
-      child: Column(
-        children: [
-          Text(
+  Widget _buildTab(String title, int index) {
+    bool isSelected = selectedTab == index;
+    return Expanded(
+      child: InkWell(
+        onTap: () => setState(() => selectedTab = index),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: isSelected
+                    ? const Color(0xFFF9A87B)
+                    : Colors.transparent,
+                width: 3,
+              ),
+            ),
+          ),
+          child: Text(
             title,
+            textAlign: TextAlign.center,
             style: TextStyle(
-              color: isActive ? Colors.black : Colors.grey,
-              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+              color: isSelected ? Colors.black : Colors.grey,
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             ),
           ),
-          if (isActive)
-            Container(
-              margin: const EdgeInsets.only(top: 4),
-              height: 2,
-              width: 80,
-              color: Colors.orange,
-            ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _paketServisList() {
-    final paket = [
+  Widget _buildPaketServis() {
+    final services = [
       {'title': 'Servis Daihatsu', 'image': 'assets/servisdaihatsu.png'},
       {'title': 'Servis Toyota', 'image': 'assets/servistoyota.png'},
       {'title': 'Servis Suzuki', 'image': 'assets/servissuzuki.png'},
+      {'title': 'Servis Nissan', 'image': 'assets/servisnissan.png'},
     ];
 
     return ListView.builder(
-      itemCount: paket.length,
+      padding: const EdgeInsets.all(16),
+      itemCount: services.length,
       itemBuilder: (context, index) {
-        final data = paket[index];
-        return ListTile(
-          contentPadding: const EdgeInsets.all(16),
-          leading: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.asset(data['image']!, width: 80, fit: BoxFit.cover),
-          ),
-          title: Text(
-            data['title']!,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
+        final service = services[index];
+        return GestureDetector(
           onTap: () {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => ServisDetailPage(title: data['title']!),
+                builder: (_) =>
+                    ServisDetailPage(title: service['title'] as String),
               ),
             );
           },
+          child: Container(
+            height: 200,
+            margin: const EdgeInsets.only(bottom: 16),
+            decoration: BoxDecoration(
+              color: const Color(0xFF2C2C4B),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      service['image'] as String,
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         );
       },
     );
   }
 
-  Widget _layananBengkelList() {
+  Widget _buildLayananBengkel() {
     return ListView(
+      padding: const EdgeInsets.all(16),
       children: [
-        ListTile(
-          contentPadding: const EdgeInsets.all(16),
-          leading: Image.asset('assets/booking.png', width: 80),
-          title: const Text('Booking Servis Bengkel'),
+        _buildLayananCard(
+          image: 'assets/booking.png',
           onTap: () {
             Navigator.push(
               context,
@@ -121,15 +157,35 @@ class _KategoriPageState extends State<KategoriPage> {
             );
           },
         ),
-        const ListTile(
-          contentPadding: EdgeInsets.all(16),
-          leading: Image(
-            image: AssetImage('assets/coming_soon.png'),
-            width: 80,
-          ),
-          title: Text('Segera Tiba!'),
-        ),
+        const SizedBox(height: 16),
+        _buildLayananCard(image: 'assets/coming_soon.png', onTap: () {}),
       ],
+    );
+  }
+
+  Widget _buildLayananCard({
+    required String image,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 160,
+        decoration: BoxDecoration(
+          color: const Color(0xFF2C2C4B),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset(image, fit: BoxFit.cover),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
